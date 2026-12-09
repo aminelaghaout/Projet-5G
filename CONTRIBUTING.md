@@ -36,7 +36,7 @@ doit être coordonnée avec eux.
 
 
 
-\- main : branche principale protégée.
+\- main : branche principale protégée par convention d'équipe. En raison des limitations de GitHub Free pour les dépôts privés, les pushes directs sont interdits par les règles internes. Toute modification doit passer par une Pull Request approuvée par au moins un autre membre.
 
 \- m1/infra : infrastructure.
 
