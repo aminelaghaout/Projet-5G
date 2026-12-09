@@ -1,0 +1,57 @@
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+credentials.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Fichiers temporaires et logs
+*.log
+*.tmp
+*.swp
+*.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Windows et Linux
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+
+# Captures réseau 5G
+*.pcap
+*.pcapng
+
+# Résultats expérimentaux bruts
+results/raw/
+results/**/*.csv
+results/**/*.json
+results/**/*.parquet
+results/**/*.zip
+results/**/*.tar.gz
+
+# Conserver la structure results/
+!results/.gitkeep
