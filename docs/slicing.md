@@ -69,13 +69,13 @@ Les deux pools (/16) sont disjoints. Sur toutes les sessions observees, `embb` r
 | eMBB | 9 | 8 | 1 Gbit/s |
 | URLLC | 5 | 1 | 1 Gbit/s |
 
-Ce sont les profils **stockes** dans la base des abonnes. Le 5QI 9 est le profil Non-GBR par defaut ; le 5QI 5 est un profil Non-GBR de priorite plus elevee. Ni l'un ni l'autre n'est un profil URLLC strict (GBR « delay-critical »). L'AMBR de 1 Gbit/s ne limite rien dans cette maquette. La transmission du 5QI vers la gNB n'est pas demontree dans ce document (voir la capture NGAP du ticket P5-37).
+Ce sont les profils **stockes** dans la base des abonnes. Le 5QI 9 est le profil Non-GBR par defaut ; le 5QI 5 est un profil different (voir le tableau des 5QI de la TS 23.501) ; l'ARP de l'URLLC (niveau 1) est plus prioritaire que celui de l'eMBB (niveau 8). Ni l'un ni l'autre n'est un profil URLLC strict (GBR « delay-critical »). L'AMBR de 1 Gbit/s ne limite rien dans cette maquette. La transmission du 5QI vers la gNB n'est pas demontree dans ce document (voir la capture NGAP du ticket P5-37).
 
 ## 4. Ce que le coeur assure, et ce qui reste une differenciation IP
 
 Assure par le coeur : selection des S-NSSAI (AMF/NSSF), deux sessions PDU distinctes par UE, association DNN -> pool d'adresses -> interface UPF, profils QoS stockes par session.
 
-Non assure par le coeur : aucune garantie de debit ou de latence par slice. Le traitement differencie du trafic (priorite des commandes, plafond de capacite Uplink) est realise **au niveau IP avec `tc`** (scripts du membre 4), pas par une ordonnancement 5G.
+Non assure par le coeur : aucune garantie de debit ou de latence par slice. Le traitement differencie du trafic (priorite des commandes, contrainte de capacite) est realise **au niveau IP avec `tc`** (scripts du membre 4), pas par un ordonnancement 5G.
 
 ## 5. Limites de la maquette
 
