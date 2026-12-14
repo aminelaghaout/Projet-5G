@@ -1,0 +1,9 @@
+PING 10.45.0.1 (10.45.0.1) from 10.45.0.2 uesimtun0: 56(84) bytes of data.
+64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=0.325 ms
+64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=0.323 ms
+64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=0.332 ms
+64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=0.342 ms
+
+--- 10.45.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3084ms
+rtt min/avg/max/mdev = 0.323/0.330/0.342/0.007 ms
