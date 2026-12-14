@@ -1,0 +1,6 @@
+uesimtun0        UNKNOWN        10.46.0.3/24 fe80::b8bb:e504:ba63:ecbc/64 
+uesimtun1        UNKNOWN        10.45.0.4/24 fe80::a78d:975d:9c8:3eb6/64 
+uesimtun2        UNKNOWN        10.45.0.5/24 fe80::db79:9cb:980c:8c56/64 
+uesimtun3        UNKNOWN        10.45.0.3/24 fe80::35e2:dd4a:baba:e997/64 
+uesimtun4        UNKNOWN        10.46.0.5/24 fe80::f3fd:f6c2:acf8:b217/64 
+uesimtun5        UNKNOWN        10.46.0.4/24 fe80::d225:620a:88a:2a2d/64 
