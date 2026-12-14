@@ -1,0 +1,11 @@
+=== Healthcheck P5 - 3 grue(s) - 2026-12-12 15:52:58 ===
+gNB        : OK
+Process UE : OK
+
+Grue   IMSI              IP eMBB         Ping   IP URLLC        Ping   Etat
+1      999700000000001   10.45.0.19      OK     10.46.0.19      OK     OK
+2      999700000000002   10.45.0.20      OK     10.46.0.20      OK     OK
+3      999700000000003   10.45.0.18      OK     10.46.0.18      OK     OK
+
+RESULTAT : OK
+Log : /home/ubuntu/p5/logs/healthcheck_20261212_155258.txt
