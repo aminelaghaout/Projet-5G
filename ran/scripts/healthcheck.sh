@@ -1,51 +1,59 @@
 #!/usr/bin/env bash
-# P5-29 - Healthcheck multi-grues
-# Usage : ./healthcheck.sh N   -> code 0 = OK, 1 = KO
-N=${1:-1}
-NS=ue1
-CLI=~/UERANSIM/build/nr-cli
-IMSI_BASE=999700000000001
-GW_EMBB=10.45.0.1
-GW_URLLC=10.46.0.1
-LOG=~/p5/logs/healthcheck_$(date +%Y%m%d_%H%M%S).txt
-mkdir -p ~/p5/logs
-KO=0
+# Usage : [RUN_ID=...] healthcheck.sh N
+# Vérifie : gNB et UE P5 lancés une seule fois ; pour chaque grue, 1 IP eMBB (10.45.x)
+# et 1 IP URLLC (10.46.x), et 3 pings sans perte vers la passerelle de chaque slice.
+# Sortie : un tableau par grue, puis les lignes stables "GRUES_OK=x/N" et "RESULTAT : OK|KO".
+# Codes : 0 = OK, 1 = KO, 2 = paramètre invalide
+set -u
+# shellcheck source=common.sh
+source "$(dirname "$(readlink -f "$0")")/common.sh"
 
-out(){ echo -e "$1" | tee -a "$LOG"; }
+N="${1:-}"
+est_entier "$N" 1 "$MAX_GRUES" || { echo "Usage : $0 N   (N entier entre 1 et $MAX_GRUES)" >&2; exit 2; }
+preparer_logs
+LOG="$P5_LOG_DIR/healthcheck_${RUN_ID}_$(date -u +%H%M%S).txt"
+KO=0; NB_OK=0
 
-ping_ok(){ # $1 = IP source, $2 = passerelle
-  sudo ip netns exec $NS ping -c 3 -i 0.2 -W 1 -I "$1" "$2" 2>/dev/null \
-    | grep -q " 0% packet loss"
+out() { echo "$1" | tee -a "$LOG"; }
+
+# ping_ok IP_SOURCE PASSERELLE -> vrai si 3 réponses sur 3 (LC_ALL=C : texte "packet loss" stable)
+ping_ok() {
+  local res
+  res=$(sudo ip netns exec "$NS_UE" timeout 10 ping -n -c 3 -i 0.2 -W 1 -I "$1" "$2" 2>/dev/null) || return 1
+  grep -q " 0% packet loss" <<<"$res"
 }
 
-out "=== Healthcheck P5 - $N grue(s) - $(date '+%F %T') ==="
+out "=== Healthcheck P5 - $N grue(s) - $(date '+%F %T') - RUN_ID=$RUN_ID ==="
 
-# 1. Processus (seulement les vrais binaires, pas sudo)
-NB_GNB=$(pgrep -fc "^[^ ]*nr-gnb -c .*p5-gnb.yaml")
-NB_UE=$(pgrep -fc "^[^ ]*nr-ue -c .*p5-ue.yaml")
-if   [ "$NB_GNB" -eq 1 ]; then out "gNB        : OK"
-elif [ "$NB_GNB" -eq 0 ]; then out "gNB        : KO (non lancé)"; KO=1
-else out "gNB        : KO ($NB_GNB gNB lancés : doublon)"; KO=1; fi
-if   [ "$NB_UE" -eq 1 ]; then out "Process UE : OK"
-elif [ "$NB_UE" -eq 0 ]; then out "Process UE : KO (non lancé)"; KO=1
-else out "Process UE : KO ($NB_UE processus nr-ue : doublon, lancer stop_cranes.sh)"; KO=1; fi
+NB_GNB=$(pgrep -fc "$PAT_GNB"); NB_UE=$(pgrep -fc "$PAT_UE")
+case "$NB_GNB" in
+  1) out "gNB        : OK" ;;
+  0) out "gNB        : KO (non lancé)"; KO=1 ;;
+  *) out "gNB        : KO ($NB_GNB gNB : doublon)"; KO=1 ;;
+esac
+case "$NB_UE" in
+  1) out "Process UE : OK" ;;
+  0) out "Process UE : KO (non lancé)"; KO=1 ;;
+  *) out "Process UE : KO ($NB_UE processus nr-ue : doublon, lancer stop_cranes.sh)"; KO=1 ;;
+esac
 
-# 2. Chaque grue
 out ""
 printf "%-6s %-17s %-15s %-6s %-15s %-6s %s\n" "Grue" "IMSI" "IP eMBB" "Ping" "IP URLLC" "Ping" "Etat" | tee -a "$LOG"
-for i in $(seq 0 $((N-1))); do
-  IMSI="imsi-$((IMSI_BASE + i))"
-  ADDR=$(sudo ip netns exec $NS $CLI "$IMSI" -e ps-list 2>/dev/null | awk '/address:/{print $2}')
-  E=$(echo "$ADDR" | grep -c '^10\.45\.'); U=$(echo "$ADDR" | grep -c '^10\.46\.')
-  IPE=$(echo "$ADDR" | grep '^10\.45\.' | head -1); IPU=$(echo "$ADDR" | grep '^10\.46\.' | head -1)
+for g in $(seq 1 "$N"); do
+  ADDR=$(ips_grue "$g")
+  IPE=$(grep -E '^10\.45\.' <<<"$ADDR" | head -1); IPU=$(grep -E '^10\.46\.' <<<"$ADDR" | head -1)
+  NE=$(grep -cE '^10\.45\.' <<<"$ADDR"); NU=$(grep -cE '^10\.46\.' <<<"$ADDR")
   PE="-"; PU="-"; ETAT="OK"
-  if [ "$E" -eq 1 ]; then ping_ok "$IPE" $GW_EMBB && PE="OK" || { PE="KO"; ETAT="KO"; }; else IPE="absente"; ETAT="KO"; fi
-  if [ "$U" -eq 1 ]; then ping_ok "$IPU" $GW_URLLC && PU="OK" || { PU="KO"; ETAT="KO"; }; else IPU="absente"; ETAT="KO"; fi
-  [ "$ETAT" = "KO" ] && KO=1
-  printf "%-6s %-17s %-15s %-6s %-15s %-6s %s\n" "$((i+1))" "${IMSI#imsi-}" "$IPE" "$PE" "$IPU" "$PU" "$ETAT" | tee -a "$LOG"
+  if [ "$NE" -eq 1 ]; then if ping_ok "$IPE" "$GW_EMBB"; then PE="OK"; else PE="KO"; ETAT="KO"; fi
+  else IPE="absente"; ETAT="KO"; fi
+  if [ "$NU" -eq 1 ]; then if ping_ok "$IPU" "$GW_URLLC"; then PU="OK"; else PU="KO"; ETAT="KO"; fi
+  else IPU="absente"; ETAT="KO"; fi
+  if [ "$ETAT" = "OK" ]; then NB_OK=$((NB_OK + 1)); else KO=1; fi
+  printf "%-6s %-17s %-15s %-6s %-15s %-6s %s\n" "$g" "$(imsi_grue "$g" | cut -d- -f2)" "$IPE" "$PE" "$IPU" "$PU" "$ETAT" | tee -a "$LOG"
 done
 
 out ""
-if [ $KO -eq 0 ]; then out "RESULTAT : OK"; else out "RESULTAT : KO"; fi
+out "GRUES_OK=$NB_OK/$N"
+if [ "$KO" -eq 0 ]; then out "RESULTAT : OK"; else out "RESULTAT : KO"; fi
 out "Log : $LOG"
-exit $KO
+exit "$KO"
