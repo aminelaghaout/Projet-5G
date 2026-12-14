@@ -1,0 +1,1 @@
+Premiere anomalie a 17:14:42 : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0

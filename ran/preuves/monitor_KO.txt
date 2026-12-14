@@ -1,0 +1,12 @@
+17:14:26 === Surveillance P5 - 3 grue(s) - controle toutes les 5s ===
+17:14:26 OK
+17:14:31 OK
+17:14:37 OK
+17:14:42 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:14:47 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:14:52 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:14:57 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:15:02 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:15:07 ANOMALIE : gNB=0 UE=0 grue1:eMBB=0 grue1:URLLC=0 grue2:eMBB=0 grue2:URLLC=0 grue3:eMBB=0 grue3:URLLC=0
+17:15:07 === Fin surveillance : 9 controles, 6 anomalie(s), duree 41 s ===
+17:15:07 RESULTAT : INVALIDE (essai a ne pas retenir)

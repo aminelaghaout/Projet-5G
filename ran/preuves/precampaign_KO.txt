@@ -1,0 +1,27 @@
+=== Pre-campagne P5 - 3 grue(s) - 2026-12-12 15:58:16 ===
+--- Essai 1/2 ---
+=== Healthcheck P5 - 3 grue(s) - 2026-12-12 15:58:16 ===
+gNB        : KO (non lancé)
+Process UE : KO (non lancé)
+
+Grue   IMSI              IP eMBB         Ping   IP URLLC        Ping   Etat
+1      999700000000001   absente         -      absente         -      KO
+2      999700000000002   absente         -      absente         -      KO
+3      999700000000003   absente         -      absente         -      KO
+
+RESULTAT : KO
+Log : /home/ubuntu/p5/logs/healthcheck_20261212_155816.txt
+KO, nouvel essai dans 3s...
+--- Essai 2/2 ---
+=== Healthcheck P5 - 3 grue(s) - 2026-12-12 15:58:19 ===
+gNB        : KO (non lancé)
+Process UE : KO (non lancé)
+
+Grue   IMSI              IP eMBB         Ping   IP URLLC        Ping   Etat
+1      999700000000001   absente         -      absente         -      KO
+2      999700000000002   absente         -      absente         -      KO
+3      999700000000003   absente         -      absente         -      KO
+
+RESULTAT : KO
+Log : /home/ubuntu/p5/logs/healthcheck_20261212_155819.txt
+PRECAMPAGNE : KO apres 2 essais, ne pas lancer la campagne

@@ -1,0 +1,8 @@
+16:11:48 === Surveillance P5 - 3 grue(s) - controle toutes les 5s ===
+16:11:48 OK
+16:11:54 OK
+16:11:59 OK
+16:12:04 OK
+16:12:09 OK
+16:12:09 === Fin surveillance : 5 controles, 0 anomalie(s), duree 21 s ===
+16:12:09 RESULTAT : OK
