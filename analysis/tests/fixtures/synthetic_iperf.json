@@ -1,0 +1,23 @@
+
+{
+    "synthetic": true,
+    "description": "Synthetic test data - NOT experimental results",
+    "start": {
+        "test_start": {
+            "protocol": "UDP",
+            "reverse": 0,
+            "bidir": 0
+        }
+    },
+    "end": {
+        "sum_received": {
+            "seconds": 10.0,
+            "bytes": 1188000,
+            "bits_per_second": 950400,
+            "jitter_ms": 0.5,
+            "lost_packets": 10,
+            "packets": 1000,
+            "lost_percent": 1.0
+        }
+    }
+}
