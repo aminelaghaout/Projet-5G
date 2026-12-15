@@ -2,7 +2,7 @@
 
 *Section du rapport — Ticket P5-50 [S6-M2-01] — Rédaction : Maroua Ettouri (M2) — Relecture : Soufiane Laghzaoui (M1), Amine Laghaout (M5)*
 
-*Premier jet du 14 décembre 2026. Les passages marqués **[À COMPLÉTER]** seront remplis après les tests à 8 grues, une fois le cœur réparé.*
+*Premier jet du 14 décembre 2026, complété avec les tests du 15 décembre (grue 1 et 8 grues, RUN_ID `scenario_A_N8_R1_20261215T112239Z`), après réparation du cœur par M1 (redémarrage UDM/SMF/AMF, routes de retour dans `salle_controle`).*
 
 ---
 
@@ -14,6 +14,7 @@ Dans un réseau 5G réel, le **RAN** (Radio Access Network) relie les terminaux 
 - **Les UE** (terminaux) : chaque grue portuaire est représentée par **un UE**. Il s'enregistre auprès du cœur et ouvre **deux sessions PDU**, une par slice.
 
 UERANSIM a été retenu pour quatre raisons :
+
 - il est open source et compatible avec Open5GS ;
 - il implémente la signalisation 5G standard (NAS, NGAP) ;
 - il permet de lancer **plusieurs UE** dans un seul processus (option `-n`), ce qui est nécessaire pour faire varier le nombre de grues ;
@@ -82,6 +83,7 @@ Le slicing est donc **effectif au niveau de la signalisation** : chaque session 
 Les données d'une grue suivent ce chemin : `uesimtunX` (UE) → lien radio simulé → gNB → **tunnel GTP-U** (UDP 2152, gNB 127.0.0.1 ↔ UPF 127.0.0.7) → UPF → `ogstun` (eMBB) ou `ogstun2` (URLLC) → réseau de destination.
 
 **Preuves :**
+
 - pings de chaque slice vers **sa propre passerelle** (10.45.0.1 et 10.46.0.1) : 0 % de perte, RTT d'environ **0,47 ms** ;
 - capture GTP-U montrant le trafic encapsulé **dans les deux sens** (127.0.0.1 ↔ 127.0.0.7).
 
@@ -90,23 +92,25 @@ Les données d'une grue suivent ce chemin : `uesimtunX` (UE) → lien radio simu
 ### 4.2 Isolation par namespaces réseau (contre le court-circuit)
 
 Toutes les fonctions tournent sur **une seule machine**. Lors des premiers tests, les réponses aux pings ne repassaient pas par le tunnel : le noyau Linux les livrait directement, car les adresses étaient locales. Pour l'éviter, M1 a placé :
+
 - les UE des grues dans le netns **`ue1`** ;
 - la salle de contrôle dans le netns **`salle_controle`** ;
 - les deux netns reliés au gNB par le pont **`br-ue`** (10.200.0.1/24).
 
-Depuis cette isolation, le trafic traverse réellement le tunnel GTP-U dans les deux sens.
+Depuis cette isolation — complétée le 15 décembre par les **routes de retour** dans `salle_controle` (10.45.0.0/16 et 10.46.0.0/16 via 10.200.0.1) — le trafic traverse réellement le tunnel GTP-U dans les deux sens.
 
 ### 4.3 Règle d'utilisation : l'IP du slice comme adresse source
 
 Dans `ue1`, une grue dispose de **deux chemins** vers la salle de contrôle :
+
 - le **pont `br-ue`** (interface `vn1`), qui sert au lien radio simulé ;
 - le **tunnel 5G** (`uesimtunX`).
 
 UERANSIM installe une **règle de routage par adresse source** (`ip rule`) pour chaque session. Conséquence : seul le trafic émis **avec l'adresse IP du slice comme source** passe par la 5G. Un trafic sans adresse source précise prend le pont et contourne la 5G. Toutes les applications de grue doivent donc fixer leur adresse source : `iperf3 -B`, `ping -I`, `bind()` en Python. Le script `slice_ip.sh` fournit cette adresse.
 
-**[À COMPLÉTER]** Résultat de `verify_path.sh` : paquets comptés sur `ogstun`/`ogstun2` sans adresse source (pont) et avec l'adresse du slice (tunnel). Chemin retour vérifié depuis `salle_controle`.
+**Résultat de `verify_path.sh` (grue 1 et grue 8, 15 décembre) :** sans adresse source, **0 paquet** compté sur `ogstun` — le trafic prend le pont et ne passe pas par la 5G ; avec l'IP du slice, **572 paquets sur `ogstun` (eMBB)** et **572 paquets sur `ogstun2` (URLLC)** → tunnel 5G via UPF. Le chemin retour est vérifié depuis `salle_controle` (routes 10.45 et 10.46 via 10.200.0.1). Résultat : OK, code 0.
 
-> **[À COMPLÉTER]** *Figure 6 — Capture 16 : sortie de `verify_path.sh`.*
+> *Figure 6 — Captures 16a et 16b : sorties de `verify_path.sh` grue 1 et grue 8 (`preuves/verify_path_grue1_…` et `verify_path_grue8_…`).* **[Insérer les captures]**
 
 ## 5. Passage à N grues
 
@@ -114,13 +118,13 @@ UERANSIM installe une **règle de routage par adresse source** (`ip rule`) pour 
 
 | Grues | Sessions attendues | Résultat |
 |---|---|---|
-| 1 | 2 | 2 sessions, healthcheck OK |
+| 1 | 2 | 2 sessions, healthcheck OK (15/12, code 0) |
 | 3 | 6 | 6 sessions, healthcheck OK |
-| 8 | 16 | **[À COMPLÉTER]** |
+| 8 | 16 | **16 sessions, healthcheck 8/8 OK, `ue_map.sh` complet, `verify_path.sh` OK** (15/12, RUN_ID `scenario_A_N8_R1_20261215T112239Z`) |
 
-**Coût en ressources (VM à 2 vCPU) :** au repos, connecter les grues ne coûte presque rien (pic d'environ 5 % de CPU au démarrage, environ 6 Mo de RAM par grue). **[À COMPLÉTER]** Mesure avec 8 grues et du trafic.
+**Coût en ressources (VM à 2 vCPU) :** au repos, les 8 grues connectées laissent le CPU à **plus de 94 % d'idle** (mpstat du 15/12). Sous charge eMBB (**8 × 5 Mbit/s UDP simultanés**, trafic dans le tunnel GTP-U, un serveur `iperf3` par grue sur les ports 5201 à 5208), les deux cœurs sont **saturés : %idle proche de 0 %** pendant toute la durée du test de 30 s (preuve `preuves/cpu_8grues_sous_charge.txt`). Malgré cette saturation, les 8 flux passent **sans perte** (0 % de perte sur chaque grue, jitter récepteur de 0,9 à 1,7 ms). La VM 2 vCPU convient donc aux 8 grues au repos et en signalisation, mais est **limite à pleine charge vidéo** : les campagnes devront surveiller le CPU (P5-21) et envisager une instance plus grande si les délais se dégradent.
 
-> **[À COMPLÉTER]** *Figure 7 — Captures 14, 15 et 17 : healthcheck à 8 grues, table `ue_map`, CPU sous charge.*
+> *Figure 7 — Captures 14, 15 et 17 : healthcheck à 8 grues (GRUES_OK=8/8), table `ue_map` (grue → IMSI → IP → interface), mpstat sous charge (%idle à 0 %).* **[Insérer les captures]**
 
 ## 6. Outils de fiabilité pour les campagnes
 
@@ -132,7 +136,7 @@ Pour éviter de valider des essais faits avec des grues mal connectées, trois s
 | Avant la campagne | `precampaign_check.sh N` | Healthcheck avec nouvelles tentatives ; la campagne ne démarre que si le résultat est OK |
 | Pendant l'essai | `monitor_sessions.sh N` | Contrôles à intervalle fixe ; au moindre écart, l'essai est déclaré **INVALIDE** (`monitor_INVALIDE_<RUN_ID>`) |
 
-**Tests réalisés :** healthcheck OK (1 et 3 grues) et KO (grues arrêtées) ; healthcheck KO quand des abonnés manquent (grues 4 à 8 « absentes ») ; monitor OK, puis anomalie détectée lors d'un arrêt provoqué pendant l'essai. Ces scripts ont aussi permis de détecter une panne du cœur : avec l'UPF arrêté, aucune session ne s'établit, et `start_cranes.sh` refuse de démarrer en le signalant.
+**Tests réalisés :** healthcheck OK (1 et 3 grues) et KO (grues arrêtées) ; healthcheck KO quand des abonnés manquants (grues 4 à 8 « absentes ») ; monitor OK, puis anomalie détectée lors d'un arrêt provoqué pendant l'essai. Ces scripts ont aussi permis de détecter une panne du cœur : avec l'UPF arrêté, aucune session ne s'établit, et `start_cranes.sh` refuse de démarrer en le signalant.
 
 ## 7. Ce que UERANSIM ne simule pas
 
@@ -157,9 +161,11 @@ UERANSIM simule la **signalisation** et le **transport des données**, mais **pa
 
 | Risque | Effet | Parade mise en place |
 |---|---|---|
-| Saturation du CPU (2 vCPU) | Délais faussés | Mesure du CPU pendant les essais (M5, P5-21) ; décision de changer d'instance si le CPU sature |
-| UE en double ou processus anciens | Sessions perdues, pings KO | `start_cranes.sh` arrête l'existant ; healthcheck qui détecte les doublons |
+| Saturation du CPU (2 vCPU) | Délais faussés | Mesure du CPU pendant les essais (M5, P5-21) ; décision de changer d'instance si le CPU sature (**constaté : %idle à 0 % avec 8 × 5 Mbit/s le 15/12**) |
+| UE en double ou processus anciens (y compris d'un autre membre) | Sessions perdues, pings KO | `pgrep -a nr-` avant chaque essai ; une seule gNB à la fois, tests lourds annoncés dans le groupe |
 | Trafic qui contourne la 5G par le pont | Mesures fausses | Adresse IP du slice comme source ; `verify_path.sh` |
+| Route de retour manquante dans `salle_controle` | Retour impossible via l'UPF (« Network is unreachable ») | Routes 10.45/16 et 10.46/16 via 10.200.0.1, ajoutées par M1 (15/12), à maintenir dans `ue-netns.sh` |
+| Saturation de l'UDM (limite de 4096 abonnements SDM) par les UE qui réessaient en boucle | HTTP 400 → sessions supprimées, 0 session | `stop_cranes.sh` immédiat en cas d'échec ; redémarrage de l'UDM par M1 (15/12) ; les corrections de `start_cranes.sh` l'arrêteront lui-même les grues |
 | Session qui tombe pendant un essai | Essai faux validé | `monitor_sessions.sh` déclare l'essai invalide |
 | Panne d'un élément du cœur (ex. UPF) | Aucune session | `start_cranes.sh` vérifie AMF, SMF et UPF avant de démarrer |
 | VM partagée par 5 membres | Modifications croisées | Un workspace et une branche par membre, PR relues, versions figées |
@@ -167,8 +173,8 @@ UERANSIM simule la **signalisation** et le **transport des données**, mais **pa
 
 ## 10. Conclusion
 
-UERANSIM nous a permis de construire un RAN 5G SA fonctionnel, avec **une grue = un UE à deux sessions PDU**, chacune rattachée à son slice avec la QoS prévue. Le passage des données par le tunnel GTP-U est prouvé, et des outils vérifient l'état des grues avant et pendant chaque essai.
+UERANSIM nous a permis de construire un RAN 5G SA fonctionnel, avec **une grue = un UE à deux sessions PDU**, chacune rattachée à son slice avec la QoS prévue. Le passage des données par le tunnel GTP-U est prouvé dans les deux sens, et des outils vérifient l'état des grues avant et pendant chaque essai.
 
 Le banc est donc adapté à **comparer** l'effet de la séparation en slices (scénario B) et de la priorité IP (scénario C) sur les commandes. Il ne permet pas, en revanche, de conclure sur les performances radio d'un réseau 5G réel, que UERANSIM ne simule pas.
 
-**[À COMPLÉTER]** Une phrase sur la capacité démontrée (8 grues, CPU) une fois les tests faits.
+La capacité du banc est démontrée : **8 grues simultanées, soit 16 sessions PDU** (une eMBB et une URLLC chacune), healthcheck 8/8, chemin de données vérifié dans les deux sens via l'UPF, et 8 flux vidéo de 5 Mbit/s transportés **sans perte** — au prix d'une saturation des 2 vCPU en pleine charge, qui borne la taille des campagnes sur cette instance.
