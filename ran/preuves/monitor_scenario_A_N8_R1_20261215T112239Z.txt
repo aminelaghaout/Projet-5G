@@ -1,0 +1,8 @@
+11:29:43 === Surveillance P5 - 8 grue(s) - contrôle toutes les 5s - durée 20s - RUN_ID=scenario_A_N8_R1_20261215T112239Z ===
+11:29:44 OK
+11:29:48 OK
+11:29:53 OK
+11:29:58 OK
+11:30:03 OK
+11:30:03 === Fin surveillance : 5 contrôle(s), 0 anomalie(s), durée 20 s ===
+11:30:03 STATUT : FIN_NORMALE (RUN_ID=scenario_A_N8_R1_20261215T112239Z)
