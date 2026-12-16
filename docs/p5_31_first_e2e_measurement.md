@@ -172,3 +172,55 @@ dans l'interprétation des résultats.
 Une nouvelle expérience sans capture continue et,
 si possible, sur une VM à 4 vCPU est recommandée.
 
+
+## 12. Validation GTP-U
+
+Les quatre flux ont ete confirmes avec tshark :
+
+| Flux | Paquets captures |
+|---|---:|
+| Camera 1 UL | 27820 |
+| Camera 2 UL | 27820 |
+| Commandes URLLC DL | 6000 |
+| Echos URLLC UL | 6000 |
+
+La validation detaillee GTP-U est terminee.
+
+## 13. Validation du pipeline automatise
+
+Experience : P5-31_20261216T114400Z
+
+Le script run_p5_31.sh a execute avec succes
+les trois flux pendant 60 secondes, le monitoring
+et la generation automatique des KPI.
+
+## 14. Comparaison avec et sans tcpdump
+
+| Indicateur | Avec tcpdump | Sans tcpdump |
+|---|---:|---:|
+| Debit total (Mbps) | 9.999721 | 9.999903 |
+| RTT moyen (ms) | 1.811749 | 1.583376 |
+| RTT p95 (ms) | 2.527905 | 3.028392 |
+| Gigue URLLC (ms) | 0.610306 | 0.861588 |
+| Pertes (%) | 0 | 0 |
+| CPU moyen (%) | 98.38 | 98.36 |
+| CPU maximum (%) | 100 | 100 |
+| RAM moyenne (%) | 11.36 | 13.77 |
+| CPU >= 95 % | 59/60 | 59/60 |
+
+La desactivation de tcpdump reduit le CPU moyen
+de seulement 0.02 point de pourcentage.
+
+La saturation CPU persiste sans capture reseau.
+Le redimensionnement de la VM reste recommande.
+
+Des repetitions supplementaires sont necessaires
+pour isoler les causes de cette saturation.
+
+## 15. Etat final des validations
+
+- [x] Validation detaillee GTP-U
+- [x] Validation du pipeline automatise
+- [x] Comparaison CPU avec et sans tcpdump
+- [ ] Reproductibilite par un autre membre
+
