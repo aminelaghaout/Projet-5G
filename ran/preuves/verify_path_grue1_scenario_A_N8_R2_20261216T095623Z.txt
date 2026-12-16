@@ -1,0 +1,6 @@
+=== Chemin du trafic - grue 1 - 2026-12-16 09:59:27 - RUN_ID=scenario_A_N8_R2_20261216T095623Z ===
+IP eMBB 10.45.0.4 | IP URLLC 10.46.0.4 | destination 10.200.0.12
+Sans IP source                 ogstun   +     0 paquets -> PONT DIRECT (hors 5G)
+Avec IP eMBB 10.45.0.4         ogstun   +   572 paquets -> TUNNEL 5G (via UPF)
+Avec IP URLLC 10.46.0.4        ogstun2  +   572 paquets -> TUNNEL 5G (via UPF)
+RESULTAT : OK
