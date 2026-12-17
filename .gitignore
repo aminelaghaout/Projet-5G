@@ -55,3 +55,9 @@ results/**/*.tar.gz
 
 # Conserver la structure results/
 !results/.gitkeep
+# Résultats eMBB : ne versionner que le test de référence
+embb/results/*/
+!embb/results/20261217T200356Z/
+embb/results/20261217T200356Z/*
+!embb/results/20261217T200356Z/camera1.json
+!embb/results/20261217T200356Z/README.md
