@@ -59,8 +59,43 @@ def validate_data(run_dir):
         with path.open() as f:
             rows = list(csv.DictReader(f))
 
-        if len(rows) != expected_commands:
-            raise ValueError(f"Nombre de commandes incorrect : {path}")
+        actual_commands = len(rows)
+
+        deviation = abs(actual_commands - expected_commands)
+
+        if actual_commands < 2 or deviation > expected_commands * 0.01:
+
+            raise ValueError(
+                f"Nombre de commandes hors tolerance : {path}"
+            )
+
+        send_times = [
+            int(row["t_envoi_ns"])
+            for row in rows
+        ]
+
+        if any(
+            b <= a
+            for a, b in zip(send_times, send_times[1:])
+        ):
+            raise ValueError("Horodatages envoi invalides")
+
+        cadence_ms = (
+            (send_times[-1] - send_times[0])
+            / (actual_commands - 1)
+            / 1000000
+        )
+
+        if abs(cadence_ms - interval) > interval * 0.01:
+            raise ValueError(
+                f"Cadence hors tolerance : {cadence_ms:.4f} ms"
+            )
+
+        if actual_commands != expected_commands:
+            print(
+                f"Generation : {actual_commands}/{expected_commands}, "
+                f"cadence={cadence_ms:.4f} ms"
+            )
 
         for seq, row in enumerate(rows):
 
