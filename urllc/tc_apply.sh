@@ -59,19 +59,24 @@ apply_baseline() {
 
 apply_prio() {
   local rate="${RATE_MBIT}mbit"
-  local urllc_rate="5mbit"
-  if (( RATE_MBIT < 10 )); then
-    urllc_rate="${RATE_MBIT}mbit"
+  local embb_mbit=1
+  local urllc_mbit=$(( RATE_MBIT - embb_mbit ))
+  if (( urllc_mbit > 5 )); then
+    urllc_mbit=5
+  elif (( urllc_mbit < 1 )); then
+    urllc_mbit=1
   fi
+  local urllc_rate="${urllc_mbit}mbit"
+  local embb_rate="${embb_mbit}mbit"
 
   clear_tc
   tc qdisc add dev "${IFACE}" root handle 1: htb default 20
   tc class add dev "${IFACE}" parent 1: classid 1:1 htb rate "${rate}" ceil "${rate}"
 
-  # Classe 1:10 -> URLLC (priorite 1 = maximale)
+  # Classe 1:10 -> URLLC (priorite 1 = maximale, garantie min(5, rate-1) Mbit/s)
   tc class add dev "${IFACE}" parent 1:1 classid 1:10 htb rate "${urllc_rate}" ceil "${rate}" prio 1
-  # Classe 1:20 -> eMBB / reste (priorite 2)
-  tc class add dev "${IFACE}" parent 1:1 classid 1:20 htb rate 1mbit ceil "${rate}" prio 2
+  # Classe 1:20 -> eMBB / reste (priorite 2, garantie 1 Mbit/s)
+  tc class add dev "${IFACE}" parent 1:1 classid 1:20 htb rate "${embb_rate}" ceil "${rate}" prio 2
 
   # Prioriser URLLC en source OU en destination (couvre UL et DL selon l'interface)
   tc filter add dev "${IFACE}" protocol ip parent 1:0 prio 1 u32 \
