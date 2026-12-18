@@ -156,6 +156,7 @@ UERANSIM simule la **signalisation** et le **transport des données**, mais **pa
 - La **congestion** est créée artificiellement, en plafonnant la capacité montante avec `tc` (25, 50 ou 100 Mbit/s).
 - Le **trafic est synthétique** : vidéo simulée par `iperf3` en UDP (5 ou 10 Mbit/s par caméra), commandes simulées par des paquets UDP de 100 octets toutes les 10 ms, avec un écho.
 - **1 UE par grue**, au maximum 8 grues (limite des abonnés provisionnés et des ressources de la VM).
+- Les campagnes de latence devront se faire **sans saturation CPU** : en cas de saturation détectée par l'orchestrateur (M5), l'essai est invalidé (voir §9). Une instance plus grande (4 vCPU) est en discussion avec M1.
 
 ## 9. Risques et parades
 
@@ -165,7 +166,7 @@ UERANSIM simule la **signalisation** et le **transport des données**, mais **pa
 | UE en double ou processus anciens (y compris d'un autre membre) | Sessions perdues, pings KO | `pgrep -a nr-` avant chaque essai ; une seule gNB à la fois, tests lourds annoncés dans le groupe |
 | Trafic qui contourne la 5G par le pont | Mesures fausses | Adresse IP du slice comme source ; `verify_path.sh` |
 | Route de retour manquante dans `salle_controle` | Retour impossible via l'UPF (« Network is unreachable ») | Routes 10.45/16 et 10.46/16 via 10.200.0.1, ajoutées par M1 (15/12), à maintenir dans `ue-netns.sh` |
-| Saturation de l'UDM (limite de 4096 abonnements SDM) par les UE qui réessaient en boucle | HTTP 400 → sessions supprimées, 0 session | `stop_cranes.sh` immédiat en cas d'échec ; redémarrage de l'UDM par M1 (15/12) ; les corrections de `start_cranes.sh` l'arrêteront lui-même les grues |
+|Mesure du CPU pendant les essais (M5, P5-21) | constaté le 15/12 : %idle à 0 % avec 8 × 5 Mbit/s | monitoring CPU intégré à l'orchestrateur (M5) qui invalide l'essai | discussion en cours avec M1 sur le passage à 4 vCPU |
 | Session qui tombe pendant un essai | Essai faux validé | `monitor_sessions.sh` déclare l'essai invalide |
 | Panne d'un élément du cœur (ex. UPF) | Aucune session | `start_cranes.sh` vérifie AMF, SMF et UPF avant de démarrer |
 | VM partagée par 5 membres | Modifications croisées | Un workspace et une branche par membre, PR relues, versions figées |

@@ -1,0 +1,17 @@
+=== Healthcheck P5 - 8 grue(s) - 2026-12-16 10:00:34 - RUN_ID=scenario_A_N8_R2_20261216T095623Z ===
+gNB        : OK
+Process UE : OK
+
+Grue   IMSI              IP eMBB         Ping   IP URLLC        Ping   Etat
+1      999700000000001   10.45.0.12      OK     10.46.0.12      OK     OK
+2      999700000000002   10.45.0.11      OK     10.46.0.11      OK     OK
+3      999700000000003   10.45.0.8       OK     10.46.0.7       OK     OK
+4      999700000000004   10.45.0.9       OK     10.46.0.9       OK     OK
+5      999700000000005   10.45.0.6       OK     10.46.0.6       OK     OK
+6      999700000000006   10.45.0.10      OK     10.46.0.10      OK     OK
+7      999700000000007   10.45.0.7       OK     10.46.0.8       OK     OK
+8      999700000000008   10.45.0.5       OK     10.46.0.5       OK     OK
+
+GRUES_OK=8/8
+RESULTAT : OK
+Log : /home/ubuntu/p5/logs/healthcheck_scenario_A_N8_R2_20261216T095623Z_100034.txt
