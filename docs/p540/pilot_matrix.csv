@@ -1,0 +1,4 @@
+scenario,run_id,data_type,pdu_mode,urllc_priority,capacity_ul_mbps,video1_mbps,video2_mbps,video_total_mbps,video1_loss_percent,video2_loss_percent,video1_jitter_ms,video2_jitter_ms,commands_sent,commands_received,commands_lost,commands_loss_percent,rtt_mean_ms,rtt_p95_ms,rtt_jitter_ms,cpu_mean_percent,cpu_max_percent,ram_mean_percent,vcpu
+A,20261218T125227_433915Z_A_r01,real_pilot,shared,False,8,4.252454,3.437104,7.689558,13.11334,29.785398,0.734167,1.319863,6000,3908,2092,34.866667,1224.943643,1310.147616,222.47597,99.8065,100.0,13.2513,2
+B,20261218T120013_723608Z_B_r01,real_pilot,separate,False,8,3.491469,4.214468,7.705937,28.629974,13.879004,0.767705,1.464226,6000,3012,2988,49.8,1226.591786,1331.908378,256.651901,99.7823,100.0,13.1368,2
+C,20261218T143553_114313Z_C_r01,real_pilot,separate,True,8,3.732813,3.919324,7.652137,23.609763,19.807319,0.798565,1.174302,6000,5972,28,0.466667,2.825747,4.289312,17.778613,99.7917,100.0,13.7242,2

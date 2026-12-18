@@ -1,0 +1,10 @@
+scenario,run_id,data_type,flow_id,protocol,direction,duration_s,received_bytes,total_packets,lost_packets,throughput_mbps,loss_percent,iperf_jitter_ms,source_file,sent_commands,received_commands,lost_commands,rtt_mean_ms,rtt_p95_ms,jitter_ms
+A,20261218T125227_433915Z_A_r01,real_pilot,crane1_camera1,UDP,UL,61.296387,32582508,27819,3648,4.252454,13.11334,0.734167,raw/crane1_camera1_receiver.json,,,,,,
+A,20261218T125227_433915Z_A_r01,real_pilot,crane1_camera2,UDP,UL,61.285283,26330484,27819,8286,3.437104,29.785398,1.319863,raw/crane1_camera2_receiver.json,,,,,,
+A,20261218T125227_433915Z_A_r01,real_pilot,crane1_urllc,,DL_UL,,,,,,34.866667,,raw/crane1_urllc.csv,6000,3908,2092,1224.943643,1310.147616,222.47597
+B,20261218T120013_723608Z_B_r01,real_pilot,crane1_camera1,UDP,UL,61.319398,26761844,27817,7964,3.491469,28.629974,0.767705,raw/crane1_camera1_receiver.json,,,,,,
+B,20261218T120013_723608Z_B_r01,real_pilot,crane1_camera2,UDP,UL,61.303836,32295384,27819,3861,4.214468,13.879004,1.464226,raw/crane1_camera2_receiver.json,,,,,,
+B,20261218T120013_723608Z_B_r01,real_pilot,crane1_urllc,,DL_UL,,,,,,49.8,,raw/crane1_urllc.csv,6000,3012,2988,1226.591786,1331.908378,256.651901
+C,20261218T143553_114313Z_C_r01,real_pilot,crane1_camera1,UDP,UL,61.393594,28646348,27819,6568,3.732813,23.609763,0.798565,raw/crane1_camera1_receiver.json,,,,,,
+C,20261218T143553_114313Z_C_r01,real_pilot,crane1_camera2,UDP,UL,61.380355,30071184,27818,5510,3.919324,19.807319,1.174302,raw/crane1_camera2_receiver.json,,,,,,
+C,20261218T143553_114313Z_C_r01,real_pilot,crane1_urllc,,DL_UL,,,,,,0.466667,,raw/crane1_urllc.csv,6000,5972,28,2.825747,4.289312,17.778613
