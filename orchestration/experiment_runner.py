@@ -262,9 +262,9 @@ def execute_experiment(config, run_dir):
                 "Scenario invalide : A, B ou C attendu"
             )
 
-        if config["experiment"]["cranes"] != 1:
+        if not 1 <= config["experiment"]["cranes"] <= 8:
             raise RuntimeError(
-                "Premier pilote limite a une grue"
+                "Nombre de grues invalide : 1 a 8 attendu"
             )
 
         if not config["monitoring"]["enabled"]:
