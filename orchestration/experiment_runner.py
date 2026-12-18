@@ -257,9 +257,9 @@ def execute_experiment(config, run_dir):
 
     try:
 
-        if config["scenario"] not in ("A", "B"):
+        if config["scenario"] not in ("A", "B", "C"):
             raise RuntimeError(
-                "Seuls les scenarios A et B sont autorises actuellement"
+                "Scenario invalide : A, B ou C attendu"
             )
 
         if config["experiment"]["cranes"] != 1:

@@ -257,12 +257,6 @@ def qos_session(config, run_dir):
 
     plan = qos_plan(config)
 
-    # Protection temporaire du scenario C
-    if plan["scenario"] == "C":
-        raise RuntimeError(
-            "Scenario C bloque : validation M4 requise"
-        )
-
     QOS_LOCK.parent.mkdir(parents=True, exist_ok=True)
 
     with QOS_LOCK.open("a") as lock:
