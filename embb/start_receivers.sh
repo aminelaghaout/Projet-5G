@@ -20,7 +20,7 @@ command -v iperf3 >/dev/null || {
 }
 
 # Vérifier que le namespace existe et est accessible
-sudo ip netns exec "$NETNS" true
+sudo -n ip netns exec "$NETNS" true
 
 mkdir -p "$STATE_DIR"
 
@@ -30,7 +30,7 @@ echo "Vérification des ports..."
 for ((i=0; i<CAMERA_COUNT; i++)); do
     port=$((BASE_PORT + i))
 
-    if sudo ip netns exec "$NETNS" ss -H -lnt "sport = :$port" | grep -q .; then
+    if sudo -n ip netns exec "$NETNS" ss -H -lnt "sport = :$port" | grep -q .; then
         echo "Erreur : le port $port est déjà utilisé." >&2
         exit 1
     fi
@@ -46,9 +46,9 @@ for ((i=0; i<CAMERA_COUNT; i++)); do
     logfile="$STATE_DIR/iperf3-${port}.log"
 
     # Supprimer uniquement un éventuel fichier PID obsolète
-    sudo rm -f "$pidfile"
+    sudo -n rm -f "$pidfile"
 
-    sudo ip netns exec "$NETNS" \
+    sudo -n ip netns exec "$NETNS" \
         iperf3 -s -p "$port" -D \
         --pidfile "$pidfile" \
         --logfile "$logfile"
@@ -56,7 +56,7 @@ for ((i=0; i<CAMERA_COUNT; i++)); do
     # Attendre que le serveur écoute réellement
     ready=0
     for attempt in {1..5}; do
-        if sudo ip netns exec "$NETNS" \
+        if sudo -n ip netns exec "$NETNS" \
             ss -H -lnt "sport = :$port" | grep -q .; then
             ready=1
             break

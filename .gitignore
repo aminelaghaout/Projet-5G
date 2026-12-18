@@ -61,3 +61,21 @@ embb/results/*/
 embb/results/20261217T200356Z/*
 !embb/results/20261217T200356Z/camera1.json
 !embb/results/20261217T200356Z/README.md
+
+# P5-27 : conserver uniquement les essais représentatifs validés
+!embb/results/p5-27_20261218T145420Z_1flows/
+!embb/results/p5-27_20261218T145420Z_1flows/*.json
+!embb/results/p5-27_20261218T145420Z_1flows/*.csv
+!embb/results/p5-27_20261218T145739Z_2flows/
+!embb/results/p5-27_20261218T145739Z_2flows/*.json
+!embb/results/p5-27_20261218T145739Z_2flows/*.csv
+
+# P5-27 : conserver la répétition de 15:12
+!embb/results/p5-27_20261218T151204Z_2flows/
+!embb/results/p5-27_20261218T151204Z_2flows/*.json
+!embb/results/p5-27_20261218T151204Z_2flows/*.csv
+
+# P5-27 : conserver aussi l'essai de 15:06
+!embb/results/p5-27_20261218T150625Z_2flows/
+!embb/results/p5-27_20261218T150625Z_2flows/*.json
+!embb/results/p5-27_20261218T150625Z_2flows/*.csv

@@ -1,0 +1,77 @@
+{
+  "run_id": "20261218T145739Z",
+  "scenario": {
+    "cranes": 1,
+    "cameras_per_crane": 2,
+    "streams": 2,
+    "bitrate_per_camera": "5M",
+    "duration_seconds": 30
+  },
+  "destination": {
+    "ip": "10.200.0.12",
+    "namespace": "salle_controle"
+  },
+  "crane_ue_mapping": [
+    {
+      "crane": 1,
+      "ue_ip": "10.45.0.8",
+      "interface": "uesimtun0",
+      "route": "10.200.0.12 from 10.45.0.8 dev uesimtun0 table rt_uesimtun0 uid 0 \n    cache"
+    }
+  ],
+  "aggregate": {
+    "sent_mbps": 10.000237,
+    "received_mbps": 10.000084,
+    "sent_minus_received_mbps": 0.000153,
+    "lost_packets": 0,
+    "received_packets": 27820,
+    "loss_percent_weighted": 0.0
+  },
+  "resources": {
+    "samples": 31,
+    "cpu_avg_percent": 96.76,
+    "cpu_max_percent": 100.0,
+    "ram_avg_mb": 1053.29,
+    "ram_max_mb": 1053.31,
+    "ram_avg_percent": 13.55,
+    "ram_max_percent": 13.55
+  },
+  "timed_out": false,
+  "all_streams_successful": true,
+  "cameras": [
+    {
+      "camera": 1,
+      "crane": 1,
+      "camera_number": 1,
+      "ue_ip": "10.45.0.8",
+      "interface": "uesimtun0",
+      "port": 5201,
+      "exit_code": 0,
+      "json_file": "embb/results/p5-27_20261218T145739Z_2flows/camera_01.json",
+      "json_valid": true,
+      "sent_mbps": 5.000106,
+      "received_mbps": 5.000042,
+      "lost_packets": 0,
+      "received_packets": 13910,
+      "lost_percent": 0,
+      "jitter_ms": 0.023272837320059962
+    },
+    {
+      "camera": 2,
+      "crane": 1,
+      "camera_number": 2,
+      "ue_ip": "10.45.0.8",
+      "interface": "uesimtun0",
+      "port": 5202,
+      "exit_code": 0,
+      "json_file": "embb/results/p5-27_20261218T145739Z_2flows/camera_02.json",
+      "json_valid": true,
+      "sent_mbps": 5.000131,
+      "received_mbps": 5.000042,
+      "lost_packets": 0,
+      "received_packets": 13910,
+      "lost_percent": 0,
+      "jitter_ms": 0.7918740178844252
+    }
+  ]
+}
