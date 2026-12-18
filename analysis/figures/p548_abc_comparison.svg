@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570">
+<rect width="100%" height="100%" fill="white"/>
+<text x="600" y="38" text-anchor="middle" font-size="25" font-weight="bold" fill="#333">Comparaison des performances eMBB — Scénarios A, B et C</text>
+<text x="600" y="65" text-anchor="middle" font-size="14" fill="#666">Deux flux vidéo · cible : 5 Mbps par caméra · essais d’environ 61 secondes</text>
+<text x="215" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Débit reçu moyen</text>
+<line x1="68" y1="440.0" x2="388" y2="440.0" stroke="#ddd"/>
+<text x="59" y="445.0" text-anchor="end" font-size="12" fill="#555">0</text>
+<line x1="68" y1="382.7" x2="388" y2="382.7" stroke="#ddd"/>
+<text x="59" y="387.7" text-anchor="end" font-size="12" fill="#555">1</text>
+<line x1="68" y1="325.5" x2="388" y2="325.5" stroke="#ddd"/>
+<text x="59" y="330.5" text-anchor="end" font-size="12" fill="#555">2</text>
+<line x1="68" y1="268.2" x2="388" y2="268.2" stroke="#ddd"/>
+<text x="59" y="273.2" text-anchor="end" font-size="12" fill="#555">3</text>
+<line x1="68" y1="210.9" x2="388" y2="210.9" stroke="#ddd"/>
+<text x="59" y="215.9" text-anchor="end" font-size="12" fill="#555">4</text>
+<line x1="68" y1="153.6" x2="388" y2="153.6" stroke="#ddd"/>
+<text x="59" y="158.6" text-anchor="end" font-size="12" fill="#555">5</text>
+<line x1="68" y1="125" x2="68" y2="440" stroke="#555"/>
+<line x1="68" y1="440" x2="388" y2="440" stroke="#555"/>
+<rect x="76" y="196.3" width="34" height="243.7" fill="#547C9D"/>
+<text x="93.0" y="189.3" text-anchor="middle" font-size="11" fill="#333">4.25</text>
+<text x="93.0" y="462" text-anchor="middle" font-size="12" fill="#333">A1</text>
+<rect x="127" y="243.0" width="34" height="197.0" fill="#547C9D"/>
+<text x="144.0" y="236.0" text-anchor="middle" font-size="11" fill="#333">3.44</text>
+<text x="144.0" y="462" text-anchor="middle" font-size="12" fill="#333">A2</text>
+<rect x="178" y="240.2" width="34" height="199.8" fill="#C28B52"/>
+<text x="195.0" y="233.2" text-anchor="middle" font-size="11" fill="#333">3.49</text>
+<text x="195.0" y="462" text-anchor="middle" font-size="12" fill="#333">B1</text>
+<rect x="229" y="198.3" width="34" height="241.7" fill="#C28B52"/>
+<text x="246.0" y="191.3" text-anchor="middle" font-size="11" fill="#333">4.22</text>
+<text x="246.0" y="462" text-anchor="middle" font-size="12" fill="#333">B2</text>
+<rect x="280" y="226.4" width="34" height="213.6" fill="#668C73"/>
+<text x="297.0" y="219.4" text-anchor="middle" font-size="11" fill="#333">3.73</text>
+<text x="297.0" y="462" text-anchor="middle" font-size="12" fill="#333">C1</text>
+<rect x="331" y="215.2" width="34" height="224.8" fill="#668C73"/>
+<text x="348.0" y="208.2" text-anchor="middle" font-size="11" fill="#333">3.92</text>
+<text x="348.0" y="462" text-anchor="middle" font-size="12" fill="#333">C2</text>
+<text x="228.0" y="493" text-anchor="middle" font-size="12" fill="#555">Mbps</text>
+<text x="610" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Pertes moyennes par intervalle</text>
+<line x1="463" y1="440.0" x2="783" y2="440.0" stroke="#ddd"/>
+<text x="454" y="445.0" text-anchor="end" font-size="12" fill="#555">0</text>
+<line x1="463" y1="361.2" x2="783" y2="361.2" stroke="#ddd"/>
+<text x="454" y="366.2" text-anchor="end" font-size="12" fill="#555">10</text>
+<line x1="463" y1="282.5" x2="783" y2="282.5" stroke="#ddd"/>
+<text x="454" y="287.5" text-anchor="end" font-size="12" fill="#555">20</text>
+<line x1="463" y1="203.8" x2="783" y2="203.8" stroke="#ddd"/>
+<text x="454" y="208.8" text-anchor="end" font-size="12" fill="#555">30</text>
+<line x1="463" y1="125.0" x2="783" y2="125.0" stroke="#ddd"/>
+<text x="454" y="130.0" text-anchor="end" font-size="12" fill="#555">40</text>
+<line x1="463" y1="125" x2="463" y2="440" stroke="#555"/>
+<line x1="463" y1="440" x2="783" y2="440" stroke="#555"/>
+<rect x="471" y="339.0" width="34" height="101.0" fill="#547C9D"/>
+<text x="488.0" y="332.0" text-anchor="middle" font-size="11" fill="#333">12.82</text>
+<text x="488.0" y="462" text-anchor="middle" font-size="12" fill="#333">A1</text>
+<rect x="522" y="210.2" width="34" height="229.8" fill="#547C9D"/>
+<text x="539.0" y="203.2" text-anchor="middle" font-size="11" fill="#333">29.18</text>
+<text x="539.0" y="462" text-anchor="middle" font-size="12" fill="#333">A2</text>
+<rect x="573" y="218.6" width="34" height="221.4" fill="#C28B52"/>
+<text x="590.0" y="211.6" text-anchor="middle" font-size="11" fill="#333">28.12</text>
+<text x="590.0" y="462" text-anchor="middle" font-size="12" fill="#333">B1</text>
+<rect x="624" y="333.3" width="34" height="106.7" fill="#C28B52"/>
+<text x="641.0" y="326.3" text-anchor="middle" font-size="11" fill="#333">13.55</text>
+<text x="641.0" y="462" text-anchor="middle" font-size="12" fill="#333">B2</text>
+<rect x="675" y="258.3" width="34" height="181.7" fill="#668C73"/>
+<text x="692.0" y="251.3" text-anchor="middle" font-size="11" fill="#333">23.07</text>
+<text x="692.0" y="462" text-anchor="middle" font-size="12" fill="#333">C1</text>
+<rect x="726" y="288.9" width="34" height="151.1" fill="#668C73"/>
+<text x="743.0" y="281.9" text-anchor="middle" font-size="11" fill="#333">19.19</text>
+<text x="743.0" y="462" text-anchor="middle" font-size="12" fill="#333">C2</text>
+<text x="623.0" y="493" text-anchor="middle" font-size="12" fill="#555">%</text>
+<text x="1005" y="105" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Variabilité du débit (CV)</text>
+<line x1="858" y1="440.0" x2="1178" y2="440.0" stroke="#ddd"/>
+<text x="849" y="445.0" text-anchor="end" font-size="12" fill="#555">0</text>
+<line x1="858" y1="361.2" x2="1178" y2="361.2" stroke="#ddd"/>
+<text x="849" y="366.2" text-anchor="end" font-size="12" fill="#555">3</text>
+<line x1="858" y1="282.5" x2="1178" y2="282.5" stroke="#ddd"/>
+<text x="849" y="287.5" text-anchor="end" font-size="12" fill="#555">6</text>
+<line x1="858" y1="203.8" x2="1178" y2="203.8" stroke="#ddd"/>
+<text x="849" y="208.8" text-anchor="end" font-size="12" fill="#555">9</text>
+<line x1="858" y1="125.0" x2="1178" y2="125.0" stroke="#ddd"/>
+<text x="849" y="130.0" text-anchor="end" font-size="12" fill="#555">12</text>
+<line x1="858" y1="125" x2="858" y2="440" stroke="#555"/>
+<line x1="858" y1="440" x2="1178" y2="440" stroke="#555"/>
+<rect x="866" y="292.5" width="34" height="147.5" fill="#547C9D"/>
+<text x="883.0" y="285.5" text-anchor="middle" font-size="11" fill="#333">5.62</text>
+<text x="883.0" y="462" text-anchor="middle" font-size="12" fill="#333">A1</text>
+<rect x="917" y="256.0" width="34" height="184.0" fill="#547C9D"/>
+<text x="934.0" y="249.0" text-anchor="middle" font-size="11" fill="#333">7.01</text>
+<text x="934.0" y="462" text-anchor="middle" font-size="12" fill="#333">A2</text>
+<rect x="968" y="213.2" width="34" height="226.8" fill="#C28B52"/>
+<text x="985.0" y="206.2" text-anchor="middle" font-size="11" fill="#333">8.64</text>
+<text x="985.0" y="462" text-anchor="middle" font-size="12" fill="#333">B1</text>
+<rect x="1019" y="250.2" width="34" height="189.8" fill="#C28B52"/>
+<text x="1036.0" y="243.2" text-anchor="middle" font-size="11" fill="#333">7.23</text>
+<text x="1036.0" y="462" text-anchor="middle" font-size="12" fill="#333">B2</text>
+<rect x="1070" y="242.3" width="34" height="197.7" fill="#668C73"/>
+<text x="1087.0" y="235.3" text-anchor="middle" font-size="11" fill="#333">7.53</text>
+<text x="1087.0" y="462" text-anchor="middle" font-size="12" fill="#333">C1</text>
+<rect x="1121" y="249.2" width="34" height="190.8" fill="#668C73"/>
+<text x="1138.0" y="242.2" text-anchor="middle" font-size="11" fill="#333">7.27</text>
+<text x="1138.0" y="462" text-anchor="middle" font-size="12" fill="#333">C2</text>
+<text x="1018.0" y="493" text-anchor="middle" font-size="12" fill="#555">%</text>
+<text x="600" y="535" text-anchor="middle" font-size="12" fill="#666">CV = écart-type des débits par intervalle / débit moyen × 100. Pertes : moyenne des pourcentages par intervalle.</text>
+<text x="600" y="555" text-anchor="middle" font-size="11" fill="#777">Une seule campagne complète exploitable par scénario ; résultats descriptifs.</text>
+</svg>

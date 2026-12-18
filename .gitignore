@@ -79,3 +79,6 @@ embb/results/20261217T200356Z/*
 !embb/results/p5-27_20261218T150625Z_2flows/
 !embb/results/p5-27_20261218T150625Z_2flows/*.json
 !embb/results/p5-27_20261218T150625Z_2flows/*.csv
+
+# Environnements virtuels locaux
+.venv-*/
