@@ -27,6 +27,10 @@ def run_script(name, args, run_dir, timeout=90):
 
     environment = os.environ.copy()
     environment["RUN_ID"] = run_dir.name
+    environment["P5_LOG_DIR"] = str(
+        (run_dir / "logs").resolve()
+    )
+
 
     log = run_dir / "logs" / f"t1_{name}.log"
 
@@ -40,6 +44,52 @@ def run_script(name, args, run_dir, timeout=90):
             check=True,
             timeout=timeout
         )
+
+
+def verify_idle():
+
+    processes = subprocess.run(
+        ["pgrep", "-x", "nr-ue|nr-gnb"],
+        capture_output=True
+    )
+
+    if processes.returncode != 1:
+        raise RuntimeError("UE/gNB actifs ou verification impossible")
+
+    units = subprocess.check_output(
+        [
+            "systemctl", "list-units", "p539-*.service",
+            "--state=active,activating,deactivating",
+            "--no-legend", "--no-pager", "--plain"
+        ],
+        text=True
+    )
+
+    if any(
+        line.strip().startswith("p539-")
+        for line in units.splitlines()
+    ):
+        raise RuntimeError("Processus experimentaux encore actifs")
+
+    qdisc = subprocess.check_output(
+        ["sudo", "-n", "tc", "qdisc", "show", "dev", "vh2"],
+        text=True
+    )
+
+    if "qdisc noqueue" not in qdisc:
+        raise RuntimeError("Interface QoS non nettoyee")
+
+    for item in ("class", "filter"):
+
+        output = subprocess.check_output(
+            ["sudo", "-n", "tc", item, "show", "dev", "vh2"],
+            text=True
+        )
+
+        if output.strip():
+            raise RuntimeError("Regles QoS residuelles")
+
+    print("ETAT VM : PROPRE")
 
 
 def execute_trial(row, state, run_monitored):
@@ -122,6 +172,8 @@ def execute_trial(row, state, run_monitored):
                 run_dir
             )
 
+            verify_idle()
+
         except Exception as exc:
 
             status = "failed"
@@ -157,7 +209,32 @@ def campaign_status(plan):
     print("Tentatives :", len(state.data["attempts"]))
 
 
-def execute_campaign(plan, limit=None):
+def execute_campaign(
+    plan, limit=None, *, confirmed=False, recover=False,
+    accept_2vcpu=False
+):
+
+    if not confirmed:
+        raise RuntimeError(
+            "Execution bloquee : preconditions T1 non confirmees"
+        )
+
+    vcpu = len(os.sched_getaffinity(0))
+
+    if vcpu < 2:
+        raise RuntimeError("Ressources CPU insuffisantes")
+
+    if vcpu < 4:
+
+        if not accept_2vcpu:
+            raise RuntimeError(
+                "Confirmer les ressources CPU limitees"
+            )
+
+        print(f"ATTENTION : campagne sur {vcpu} vCPU")
+        print("Les limites CPU seront consignees")
+
+
 
     try:
         from t1_monitor import run_monitored
@@ -173,18 +250,31 @@ def execute_campaign(plan, limit=None):
             fcntl.LOCK_EX | fcntl.LOCK_NB
         )
 
-        if subprocess.run(
-            ["pgrep", "-x", "nr-ue|nr-gnb"],
-            capture_output=True
-        ).returncode == 0:
-            raise RuntimeError(
-                "Des UE/gNB sont deja actifs : verifier avec equipe"
-            )
+        verify_idle()
 
         state = CampaignState(
             STATE_FILE,
             plan_fingerprint(CONFIG_DIR)
         )
+
+        interrupted = [
+            a for a in state.data["attempts"]
+            if a["status"] == "running"
+        ]
+
+        if interrupted and not recover:
+            raise RuntimeError(
+                "Tentative interrompue : verifier le nettoyage "
+                "avant d'autoriser la reprise"
+            )
+
+        for attempt in interrupted:
+
+            state.finish(
+                attempt["attempt_id"],
+                "interrupted",
+                "Reprise apres interruption"
+            )
 
         pending = state.pending(plan)
 

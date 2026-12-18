@@ -1,0 +1,4 @@
+run_id,repetition,protocol,streams,duration_s,throughput_mbps,cpu_mean_percent,cpu_max_percent,vcpu,data_type
+T1_capacity_20261218T220442Z,1,TCP,2,30,605.23,95.46,99.50,2,real
+T1_capacity_20261218T220442Z,2,TCP,2,30,582.68,95.23,99.49,2,real
+T1_capacity_20261218T220442Z,3,TCP,2,30,601.71,95.33,99.50,2,real

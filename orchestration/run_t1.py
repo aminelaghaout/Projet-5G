@@ -95,6 +95,14 @@ def main():
     )
 
     parser.add_argument("--status", action="store_true")
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--limit", type=int, default=1)
+    parser.add_argument("--confirm-exclusive", action="store_true")
+    parser.add_argument("--confirm-capacity", action="store_true")
+    parser.add_argument("--accept-2vcpu", action="store_true")
+
+    parser.add_argument("--recover-interrupted", action="store_true")
 
     args = parser.parse_args()
 
@@ -103,6 +111,28 @@ def main():
     if args.status:
         from t1_executor import campaign_status
         campaign_status(plan)
+        return
+
+    if args.execute:
+
+        if not args.confirm_exclusive or not args.confirm_capacity:
+            parser.error(
+                "Confirmer le creneau exclusif et la capacite brute"
+            )
+
+        if args.limit < 1:
+            parser.error("Limite incorrecte")
+
+        from t1_executor import execute_campaign
+
+        execute_campaign(
+            plan,
+            limit=None if args.all else args.limit,
+            confirmed=True,
+            recover=args.recover_interrupted,
+            accept_2vcpu=args.accept_2vcpu
+        )
+
         return
 
     print("=== PLAN DE CAMPAGNE T1 ===")
