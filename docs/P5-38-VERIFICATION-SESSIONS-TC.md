@@ -86,14 +86,16 @@ Les commandes `tc -s class show` ont fourni notamment les relevés suivants :
 | Interface | Classe | Paquets comptabilisés | Octets | Paquets perdus |
 |---|---|---:|---:|---:|
 | `ogstun2` | `1:10` — URLLC | 2 000 | 256 000 | 0 |
-| `ogstun2` | `1:20` — eMBB | 0 | 0 | 0 |
+| `ogstun2` | `1:20` — eMBB | 1 | 56 | 0 |
+| `uesimtun0` | `1:10` — URLLC | 2 000 | 256 000 | 0 |
+| `uesimtun0` | `1:20` — eMBB | 1 | 48 | 0 |
 | `uesimtun1` | `1:20` — eMBB | 9 305 | 12 763 593 | 0 |
 
-Sur `uesimtun1`, le compteur `overlimits` a affiché 3.
+Sur `uesimtun1`, le compteur `overlimits` a affiché 3. Les compteurs sont cumulatifs depuis l'installation de la configuration HTB et regroupent plusieurs essais ; ils ne correspondent pas uniquement à l'essai simultané.
 
-**Précision :** les compteurs sont cumulatifs depuis l'installation de la configuration HTB. Ils regroupent plusieurs essais et ne correspondent pas uniquement à l'essai simultané.
+Un paquet isolé a également été comptabilisé dans la classe eMBB `1:20` sur `ogstun2` et `uesimtun0` (56 et 48 octets). Les seuls compteurs ne permettent pas d'identifier son contenu applicatif ; il n'est donc pas interprété comme un flux vidéo.
 
-**Observation :** les compteurs montrent le passage des paquets dans les classes attendues sur les interfaces concernées.
+**Observation :** les compteurs confirment le passage des flux principaux testés dans les classes attendues, avec cette observation ponctuelle à conserver dans l'analyse.
 
 
 ## 4. Résultats des tests de performance
@@ -224,5 +226,7 @@ Les résultats bruts sont conservés localement dans `results/p5-38/raw/`.
 - `p5-38-receiver-any.pcap`
 - `p5-38-urllc-ogstun2.pcap`
 - `p5-38-urllc-receiver.pcap`
+
+La sortie texte des compteurs et filtres du scénario C est également conservée dans `results/p5-38/tc-counters-and-filters-C.txt`.
 
 Les fichiers bruts et les captures PCAP sont exclus du suivi Git par les règles du `.gitignore`. Le présent rapport constitue la synthèse versionnée des vérifications.
