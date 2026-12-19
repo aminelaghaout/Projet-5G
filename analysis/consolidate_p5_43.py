@@ -13,7 +13,8 @@ BASE_FIELDS = [
     "run_id", "profile", "source_campaign", "scenario",
     "cranes", "repetition", "capacity_ul_mbps", "data_type",
     "flow_id", "service", "protocol", "direction", "duration_s",
-    "received_bytes", "total_packets", "lost_packets",
+    "sent_bytes", "received_bytes", "total_packets", "lost_packets",
+    "sent_throughput_mbps", "received_throughput_mbps",
     "throughput_mbps", "loss_percent", "iperf_jitter_ms",
     "sent_commands", "received_commands", "lost_commands",
     "rtt_mean_ms", "rtt_p95_ms", "jitter_ms",
@@ -24,7 +25,9 @@ SUMMARY_FIELDS = [
     "run_id", "profile", "source_campaign", "scenario",
     "cranes", "repetition", "capacity_ul_mbps",
     "cameras_per_crane", "camera_bitrate_mbps",
-    "camera_flows", "video_target_mbps", "video_total_mbps",
+    "camera_flows", "video_target_mbps",
+    "video_total_sent_mbps", "video_total_received_mbps",
+    "video_total_mbps",
     "video_mean_flow_loss_percent",
     "urllc_sent_commands", "urllc_received_commands",
     "urllc_lost_commands", "urllc_loss_percent",
@@ -36,7 +39,7 @@ SUMMARY_FIELDS = [
 
 def write_csv(path, rows, fields):
     with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -44,6 +47,42 @@ def n(value):
     if value in (None, ""):
         return None
     return float(value)
+
+def camera_iperf_metrics(run, flow_id):
+    raw_path = run / "raw" / f"{flow_id}.json"
+
+    if not raw_path.is_file():
+        raise FileNotFoundError(
+            f"JSON iPerf3 manquant pour {flow_id}: {raw_path}"
+        )
+
+    data = json.loads(raw_path.read_text(encoding="utf-8"))
+    end = data.get("end", {})
+
+    sent = end.get("sum_sent")
+    received = end.get("sum_received")
+
+    if not isinstance(sent, dict) or not isinstance(received, dict):
+        raise ValueError(
+            f"sum_sent/sum_received absent dans {raw_path}"
+        )
+
+    try:
+        return {
+            "sent_bytes": int(sent["bytes"]),
+            "received_bytes": int(received["bytes"]),
+            "sent_throughput_mbps": round(
+                float(sent["bits_per_second"]) / 1_000_000, 6
+            ),
+            "received_throughput_mbps": round(
+                float(received["bits_per_second"]) / 1_000_000, 6
+            ),
+        }
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(
+            f"Mesures iPerf3 invalides dans {raw_path}: {exc}"
+        ) from exc
+
 
 def stats(values):
     values = sorted(values)
@@ -108,6 +147,8 @@ def read_t3(profile, relative):
         if flow_id not in vmap or vmap[flow_id].get("status") != "valid":
             raise ValueError(f"Validation vidéo absente/invalide: {flow_id}")
 
+        camera_metrics = camera_iperf_metrics(run, flow_id)
+
         row = {
             "run_id": run_id, "profile": profile,
             "source_campaign": "T3", "scenario": scenario,
@@ -117,10 +158,13 @@ def read_t3(profile, relative):
             "service": "video", "protocol": d.get("protocol", "UDP"),
             "direction": d.get("direction", "UL"),
             "duration_s": d.get("duration_s"),
-            "received_bytes": d.get("received_bytes"),
+            "sent_bytes": camera_metrics["sent_bytes"],
+            "received_bytes": camera_metrics["received_bytes"],
             "total_packets": d.get("total_packets"),
             "lost_packets": d.get("lost_packets"),
-            "throughput_mbps": d.get("throughput_mbps"),
+            "sent_throughput_mbps": camera_metrics["sent_throughput_mbps"],
+            "received_throughput_mbps": camera_metrics["received_throughput_mbps"],
+            "throughput_mbps": camera_metrics["received_throughput_mbps"],
             "loss_percent": d.get("loss_percent"),
             "iperf_jitter_ms": d.get("iperf_jitter_ms"),
             "flow_status": "valid",
@@ -202,7 +246,15 @@ def read_t3(profile, relative):
         "camera_bitrate_mbps": traffic["camera_bitrate_mbps"],
         "camera_flows": len(video),
         "video_target_mbps": len(video) * traffic["camera_bitrate_mbps"],
-        "video_total_mbps": round(sum(float(x["throughput_mbps"]) for x in video), 6),
+        "video_total_sent_mbps": round(
+            sum(float(x["sent_throughput_mbps"]) for x in video), 6
+        ),
+        "video_total_received_mbps": round(
+            sum(float(x["received_throughput_mbps"]) for x in video), 6
+        ),
+        "video_total_mbps": round(
+            sum(float(x["received_throughput_mbps"]) for x in video), 6
+        ),
         "video_mean_flow_loss_percent": round(
             statistics.mean(float(x["loss_percent"]) for x in video), 6
         ),
@@ -251,8 +303,18 @@ summary_rows = []
 
 for run_id, items in sorted(t1_groups.items()):
     meta = items[0]
+    t1_video_rows = []
+    t1_run = M5 / "results/raw/T1" / run_id
+
     for r in items:
         row = dict(r)
+
+        if row.get("service") == "video":
+            camera_metrics = camera_iperf_metrics(t1_run, row["flow_id"])
+            row.update(camera_metrics)
+            row["throughput_mbps"] = camera_metrics["received_throughput_mbps"]
+            t1_video_rows.append(row)
+
         row.update({
             "profile": "2x5",
             "source_campaign": "T1_REUSED",
@@ -262,8 +324,15 @@ for run_id, items in sorted(t1_groups.items()):
         flow_rows.append(row)
 
     s = t1_summaries.get(run_id, {})
-    videos = [r for r in items if r["service"] == "video"]
+    videos = t1_video_rows
     commands = [r for r in items if r["service"] == "urllc"]
+
+    video_sent_total = round(
+        sum(float(x["sent_throughput_mbps"]) for x in videos), 6
+    )
+    video_received_total = round(
+        sum(float(x["received_throughput_mbps"]) for x in videos), 6
+    )
 
     summary_rows.append({
         "run_id": run_id, "profile": "2x5",
@@ -272,7 +341,9 @@ for run_id, items in sorted(t1_groups.items()):
         "capacity_ul_mbps": 100, "cameras_per_crane": 2,
         "camera_bitrate_mbps": 5, "camera_flows": len(videos),
         "video_target_mbps": 30,
-        "video_total_mbps": s.get("video_total_mbps") or sum(float(x["throughput_mbps"]) for x in videos),
+        "video_total_sent_mbps": video_sent_total,
+        "video_total_received_mbps": video_received_total,
+        "video_total_mbps": video_received_total,
         "video_mean_flow_loss_percent": round(
             statistics.mean(float(x["loss_percent"]) for x in videos), 6
         ),
@@ -348,7 +419,9 @@ readme = """# P5-43 — Campagne T3
 ## Calcul des commandes URLLC
 Les journaux T3 utilisent les colonnes `seq`, `t_envoi_ns`,
 `t_recu_ns`, `rtt_ms`, `perdu`. Les KPI sont recalculés directement
-depuis ces CSV. Les mesures vidéo proviennent des fichiers `*_kpi.json`.
+depuis ces CSV. Les débits vidéo émis et reçus proviennent des JSON
+iPerf3 `raw/{flow_id}.json` (`end.sum_sent` et `end.sum_received`).
+Les pertes, paquets et jitter vidéo proviennent des fichiers `*_kpi.json`.
 Les fichiers bruts sources n'ont pas été modifiés.
 
 ## Limite expérimentale

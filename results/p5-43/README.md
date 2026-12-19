@@ -16,7 +16,9 @@
 ## Calcul des commandes URLLC
 Les journaux T3 utilisent les colonnes `seq`, `t_envoi_ns`,
 `t_recu_ns`, `rtt_ms`, `perdu`. Les KPI sont recalculés directement
-depuis ces CSV. Les mesures vidéo proviennent des fichiers `*_kpi.json`.
+depuis ces CSV. Les débits vidéo émis et reçus proviennent des JSON
+iPerf3 `raw/{flow_id}.json` (`end.sum_sent` et `end.sum_received`).
+Les pertes, paquets et jitter vidéo proviennent des fichiers `*_kpi.json`.
 Les fichiers bruts sources n'ont pas été modifiés.
 
 ## Limite expérimentale
