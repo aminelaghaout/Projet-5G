@@ -29,6 +29,7 @@ La commande utilisée :
 
 ```bash
 sudo ip netns exec ue1 /home/ubuntu/UERANSIM/build/nr-cli imsi-999700000000001 --exec ps-list
+```
 a retourné deux sessions PDU actives.
 ParamètreSession eMBBSession URLLC
 ÉtatPS-ACTIVEPS-ACTIVE
