@@ -69,6 +69,26 @@ def main():
             rtol=0
         )
 
+        # T3 : certaines valeurs p95 sources sont arrondies a 4 decimales.
+        if metric == "urllc_rtt_p95_ms":
+            rounded_reference = np.isclose(
+                original, np.round(original, 4),
+                atol=1e-10, rtol=0
+            )
+
+            rounding_match = (
+                (merged["campaign"] == "T3")
+                & rounded_reference
+                & np.isclose(
+                    original,
+                    np.round(recalculated, 4),
+                    atol=1e-10,
+                    rtol=0
+                )
+            )
+
+            valid = valid | rounding_match
+
         for index, row in merged.iterrows():
 
             results.append({

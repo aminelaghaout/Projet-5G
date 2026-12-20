@@ -1,0 +1,12 @@
+{
+    "status": "validated",
+    "matrix_entries": 90,
+    "unique_runs": 81,
+    "flow_entries": 837,
+    "experimental_groups": 30,
+    "repetitions_per_group": 3,
+    "kpi_checked": 630,
+    "kpi_differences": 0,
+    "png_valid": 21,
+    "svg_valid": 21
+}
