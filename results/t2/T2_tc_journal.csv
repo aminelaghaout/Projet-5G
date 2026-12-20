@@ -1,0 +1,28 @@
+run_id,capacity_ul_mbps,scenario,repetition,tc_mode,interface,tc_apply_summary,tc_applied_json
+20261220T010100_220083Z_A_r01,25,A,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T010100_220083Z_A_r01/logs/tc_applied.json
+20261220T011100_833598Z_A_r02,25,A,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T011100_833598Z_A_r02/logs/tc_applied.json
+20261220T011458_177650Z_A_r03,25,A,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T011458_177650Z_A_r03/logs/tc_applied.json
+20261220T010256_042099Z_B_r01,25,B,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T010256_042099Z_B_r01/logs/tc_applied.json
+20261220T010658_758077Z_B_r02,25,B,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T010658_758077Z_B_r02/logs/tc_applied.json
+20261220T011654_383835Z_B_r03,25,B,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 25mbit, sans priorite).",results/raw/T2/20261220T011654_383835Z_B_r03/logs/tc_applied.json
+20261220T010457_428032Z_C_r01,25,C,1,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (25mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T010457_428032Z_C_r01/logs/tc_applied.json
+20261220T010900_155261Z_C_r02,25,C,2,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (25mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T010900_155261Z_C_r02/logs/tc_applied.json
+20261220T011256_558977Z_C_r03,25,C,3,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (25mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T011256_558977Z_C_r03/logs/tc_applied.json
+20261220T012035_548344Z_A_r01,50,A,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T012035_548344Z_A_r01/logs/tc_applied.json
+20261220T013038_578074Z_A_r02,50,A,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T013038_578074Z_A_r02/logs/tc_applied.json
+20261220T013435_158963Z_A_r03,50,A,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T013435_158963Z_A_r03/logs/tc_applied.json
+20261220T012233_570230Z_B_r01,50,B,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T012233_570230Z_B_r01/logs/tc_applied.json
+20261220T012635_860671Z_B_r02,50,B,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T012635_860671Z_B_r02/logs/tc_applied.json
+20261220T013641_191496Z_B_r03,50,B,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 50mbit, sans priorite).",results/raw/T2/20261220T013641_191496Z_B_r03/logs/tc_applied.json
+20261220T012434_502558Z_C_r01,50,C,1,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (50mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T012434_502558Z_C_r01/logs/tc_applied.json
+20261220T012837_224430Z_C_r02,50,C,2,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (50mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T012837_224430Z_C_r02/logs/tc_applied.json
+20261220T013234_181964Z_C_r03,50,C,3,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (50mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T013234_181964Z_C_r03/logs/tc_applied.json
+20261220T013842_211820Z_A_r01,100,A,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T013842_211820Z_A_r01/logs/tc_applied.json
+20261220T014843_252503Z_A_r02,100,A,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T014843_252503Z_A_r02/logs/tc_applied.json
+20261220T015240_668429Z_A_r03,100,A,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T015240_668429Z_A_r03/logs/tc_applied.json
+20261220T014038_452419Z_B_r01,100,B,1,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T014038_452419Z_B_r01/logs/tc_applied.json
+20261220T014441_217554Z_B_r02,100,B,2,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T014441_217554Z_B_r02/logs/tc_applied.json
+20261220T015436_456548Z_B_r03,100,B,3,baseline,vh2,"[OK] Mode baseline applique sur vh2 (plafond 100mbit, sans priorite).",results/raw/T2/20261220T015436_456548Z_B_r03/logs/tc_applied.json
+20261220T014240_079111Z_C_r01,100,C,1,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (100mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T014240_079111Z_C_r01/logs/tc_applied.json
+20261220T014642_024041Z_C_r02,100,C,2,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (100mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T014642_024041Z_C_r02/logs/tc_applied.json
+20261220T015039_329871Z_C_r03,100,C,3,prio,vh2,"[OK] Mode prio (Scenario C) applique sur vh2 (100mbit, URLLC=10.46.0.0/16 prio 1).",results/raw/T2/20261220T015039_329871Z_C_r03/logs/tc_applied.json
