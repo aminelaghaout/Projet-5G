@@ -1,0 +1,22 @@
+scenario: B
+experiment:
+  cranes: 3
+  duration_s: 60
+  repetitions: 3
+traffic:
+  cameras_per_crane: 2
+  camera_bitrate_mbps: 5
+  command_size_bytes: 100
+  command_interval_ms: 10
+  command_timeout_ms: 1000
+network:
+  aggregate_capacity_mbps: 100
+  pdu_mode: separate
+  urllc_priority: false
+  control_ip: 10.200.0.12
+monitoring:
+  enabled: true
+  interval_s: 1
+  capture_gtpu: false
+output:
+  directory: results/raw/T1
